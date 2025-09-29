@@ -1,0 +1,74 @@
+## ===== .NET Core / ASP.NET / C# =====
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## ===== Visual Studio / VS for Mac =====
+.vs/
+.idea/
+*.dbmdl
+*.bak
+*.backup
+*.log
+
+## ===== JetBrains Rider =====
+.idea/
+*.sln.iml
+
+## ===== VS Code =====
+.vscode/
+.history/
+
+## ===== Build Results =====
+*.dll
+*.exe
+*.pdb
+*.cache
+*.mdb
+
+## ===== NuGet =====
+*.nupkg
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## ===== Runtime / Config Files =====
+*.config
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+*.env
+
+## ===== Logs / Dumps =====
+*.log
+*.tlog
+*.svclog
+*.pidb
+*.psess
+*.vsp
+*.vspx
+*.sap
+*.sdf
+*.cache
+*.db
+*.DS_Store
+Thumbs.db
+
+## ===== Test results =====
+TestResults/
+*.coverage
+*.coveragexml
+*.testresults
+*.trx
+
+## ===== Others =====
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+_ReSharper*/

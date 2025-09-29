@@ -1,0 +1,505 @@
+2025-09-28 13:46:33.703 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+PRAGMA journal_mode = 'wal';
+2025-09-28 13:46:33.787 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Groups" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Groups" PRIMARY KEY AUTOINCREMENT,
+    "Name" TEXT NOT NULL,
+    "Picture" TEXT NOT NULL
+);
+2025-09-28 13:46:33.787 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Users" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Users" PRIMARY KEY AUTOINCREMENT,
+    "FirstName" TEXT NOT NULL,
+    "LastName" TEXT NOT NULL,
+    "Photo" TEXT NOT NULL,
+    "Email" TEXT NOT NULL,
+    "Password" TEXT NOT NULL
+);
+2025-09-28 13:46:33.787 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "GroupRelations" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_GroupRelations" PRIMARY KEY AUTOINCREMENT,
+    "UserId" INTEGER NOT NULL,
+    "GroupId" INTEGER NOT NULL,
+    "UserStatus" TEXT NOT NULL,
+    CONSTRAINT "FK_GroupRelations_Groups_GroupId" FOREIGN KEY ("GroupId") REFERENCES "Groups" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_GroupRelations_Users_UserId" FOREIGN KEY ("UserId") REFERENCES "Users" ("Id") ON DELETE CASCADE
+);
+2025-09-28 13:46:33.787 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Messages" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Messages" PRIMARY KEY AUTOINCREMENT,
+    "Text" TEXT NOT NULL,
+    "Date" TEXT NOT NULL,
+    "Picture" TEXT NOT NULL,
+    "UserSenderId" INTEGER NOT NULL,
+    "SenderId" INTEGER NOT NULL,
+    "ReceiverId" INTEGER NULL,
+    "GroupId" INTEGER NULL,
+    CONSTRAINT "FK_Messages_Groups_GroupId" FOREIGN KEY ("GroupId") REFERENCES "Groups" ("Id"),
+    CONSTRAINT "FK_Messages_Users_SenderId" FOREIGN KEY ("SenderId") REFERENCES "Users" ("Id") ON DELETE CASCADE
+);
+2025-09-28 13:46:33.787 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "GMessages" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_GMessages" PRIMARY KEY AUTOINCREMENT,
+    "MessageId" INTEGER NOT NULL,
+    "GroupId" INTEGER NOT NULL,
+    CONSTRAINT "FK_GMessages_Groups_GroupId" FOREIGN KEY ("GroupId") REFERENCES "Groups" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_GMessages_Messages_MessageId" FOREIGN KEY ("MessageId") REFERENCES "Messages" ("Id") ON DELETE CASCADE
+);
+2025-09-28 13:46:33.788 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "UMessages" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_UMessages" PRIMARY KEY AUTOINCREMENT,
+    "MessageId" INTEGER NOT NULL,
+    "UserReceivedId" INTEGER NOT NULL,
+    CONSTRAINT "FK_UMessages_Messages_MessageId" FOREIGN KEY ("MessageId") REFERENCES "Messages" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_UMessages_Users_UserReceivedId" FOREIGN KEY ("UserReceivedId") REFERENCES "Users" ("Id") ON DELETE CASCADE
+);
+2025-09-28 13:46:33.789 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_GMessages_GroupId" ON "GMessages" ("GroupId");
+2025-09-28 13:46:33.789 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_GMessages_MessageId" ON "GMessages" ("MessageId");
+2025-09-28 13:46:33.789 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_GroupRelations_GroupId" ON "GroupRelations" ("GroupId");
+2025-09-28 13:46:33.789 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_GroupRelations_UserId" ON "GroupRelations" ("UserId");
+2025-09-28 13:46:33.789 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Messages_GroupId" ON "Messages" ("GroupId");
+2025-09-28 13:46:33.789 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Messages_SenderId" ON "Messages" ("SenderId");
+2025-09-28 13:46:33.789 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_UMessages_MessageId" ON "UMessages" ("MessageId");
+2025-09-28 13:46:33.790 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_UMessages_UserReceivedId" ON "UMessages" ("UserReceivedId");
+2025-09-28 13:46:33.831 +03:00 [INF] Now listening on: http://localhost:5131
+2025-09-28 13:46:33.832 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-28 13:46:33.832 +03:00 [INF] Hosting environment: Development
+2025-09-28 13:46:33.832 +03:00 [INF] Content root path: /Users/markiyanandrusevych/RiderProjects/ChatApp/ChatApp
+2025-09-28 13:46:52.857 +03:00 [INF] Application is shutting down...
+2025-09-28 13:47:03.981 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "type" = 'table' AND "rootpage" IS NOT NULL;
+2025-09-28 13:47:04.047 +03:00 [INF] Now listening on: http://localhost:5131
+2025-09-28 13:47:04.048 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-28 13:47:04.048 +03:00 [INF] Hosting environment: Development
+2025-09-28 13:47:04.048 +03:00 [INF] Content root path: /Users/markiyanandrusevych/RiderProjects/ChatApp/ChatApp
+2025-09-28 13:47:05.552 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/ - null null
+2025-09-28 13:47:05.585 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/ - 404 0 null 33.1862ms
+2025-09-28 13:47:05.588 +03:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5131/, Response status code: 404
+2025-09-28 13:47:07.248 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/ - null null
+2025-09-28 13:47:07.261 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/ - 404 0 null 14.1427ms
+2025-09-28 13:47:07.262 +03:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5131/, Response status code: 404
+2025-09-28 13:47:09.872 +03:00 [INF] Application is shutting down...
+2025-09-28 15:47:06.980 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "type" = 'table' AND "rootpage" IS NOT NULL;
+2025-09-28 15:47:07.047 +03:00 [INF] Now listening on: http://localhost:5131
+2025-09-28 15:47:07.048 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-28 15:47:07.048 +03:00 [INF] Hosting environment: Development
+2025-09-28 15:47:07.048 +03:00 [INF] Content root path: /Users/markiyanandrusevych/RiderProjects/ChatApp/ChatApp
+2025-09-28 15:47:15.379 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/ - null null
+2025-09-28 15:47:15.402 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/ - 404 0 null 24.811ms
+2025-09-28 15:47:15.404 +03:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5131/, Response status code: 404
+2025-09-28 16:03:29.793 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger - null null
+2025-09-28 16:03:29.808 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger - 301 0 null 17.564ms
+2025-09-28 16:03:29.817 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/index.html - null null
+2025-09-28 16:03:29.886 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/index.html - 200 null text/html;charset=utf-8 68.6085ms
+2025-09-28 16:03:29.977 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/swagger-ui.css - null null
+2025-09-28 16:03:29.980 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/index.css - null null
+2025-09-28 16:03:29.980 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/swagger-ui-standalone-preset.js - null null
+2025-09-28 16:03:29.980 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/swagger-ui-bundle.js - null null
+2025-09-28 16:03:29.980 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/index.js - null null
+2025-09-28 16:03:29.981 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/index.js - 200 null application/javascript;charset=utf-8 0.7347ms
+2025-09-28 16:03:29.993 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/index.css - 200 152 text/css 13.3713ms
+2025-09-28 16:03:29.994 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/swagger-ui.css - 200 23647 text/css 17.0594ms
+2025-09-28 16:03:30.010 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/swagger-ui-standalone-preset.js - 200 70860 text/javascript 30.1225ms
+2025-09-28 16:03:30.010 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/swagger-ui-bundle.js - 200 417980 text/javascript 30.1988ms
+2025-09-28 16:03:30.089 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/v1/swagger.json - null null
+2025-09-28 16:03:30.089 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/favicon-32x32.png - null null
+2025-09-28 16:03:30.090 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/favicon-32x32.png - 200 628 image/png 1.1107ms
+2025-09-28 16:03:30.110 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 21.0455ms
+2025-09-28 16:03:37.977 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/v1/swagger.json - null null
+2025-09-28 16:03:37.985 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 8.0624ms
+2025-09-28 16:03:38.099 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/favicon.ico - null null
+2025-09-28 16:03:38.105 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/favicon.ico - 404 0 null 6.0558ms
+2025-09-28 16:03:38.107 +03:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5131/favicon.ico, Response status code: 404
+2025-09-28 16:06:15.545 +03:00 [INF] Application is shutting down...
+2025-09-28 16:06:19.926 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+PRAGMA journal_mode = 'wal';
+2025-09-28 16:06:20.002 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AuditLogs" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_AuditLogs" PRIMARY KEY AUTOINCREMENT,
+    "TableName" TEXT NOT NULL,
+    "Action" TEXT NOT NULL,
+    "UserId" TEXT NOT NULL,
+    "Key" TEXT NOT NULL,
+    "Changes" TEXT NOT NULL,
+    "Timestamp" TEXT NOT NULL
+);
+2025-09-28 16:06:20.002 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Groups" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Groups" PRIMARY KEY AUTOINCREMENT,
+    "Name" TEXT NOT NULL,
+    "Picture" TEXT NOT NULL
+);
+2025-09-28 16:06:20.003 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Users" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Users" PRIMARY KEY AUTOINCREMENT,
+    "FirstName" TEXT NOT NULL,
+    "LastName" TEXT NOT NULL,
+    "Photo" TEXT NOT NULL,
+    "Email" TEXT NOT NULL,
+    "Password" TEXT NOT NULL
+);
+2025-09-28 16:06:20.003 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "GroupRelations" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_GroupRelations" PRIMARY KEY AUTOINCREMENT,
+    "UserId" INTEGER NOT NULL,
+    "GroupId" INTEGER NOT NULL,
+    "UserStatus" TEXT NOT NULL,
+    CONSTRAINT "FK_GroupRelations_Groups_GroupId" FOREIGN KEY ("GroupId") REFERENCES "Groups" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_GroupRelations_Users_UserId" FOREIGN KEY ("UserId") REFERENCES "Users" ("Id") ON DELETE CASCADE
+);
+2025-09-28 16:06:20.003 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Messages" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Messages" PRIMARY KEY AUTOINCREMENT,
+    "Text" TEXT NOT NULL,
+    "Date" TEXT NOT NULL,
+    "Picture" TEXT NOT NULL,
+    "UserSenderId" INTEGER NOT NULL,
+    "SenderId" INTEGER NOT NULL,
+    "ReceiverId" INTEGER NULL,
+    "GroupId" INTEGER NULL,
+    CONSTRAINT "FK_Messages_Groups_GroupId" FOREIGN KEY ("GroupId") REFERENCES "Groups" ("Id"),
+    CONSTRAINT "FK_Messages_Users_SenderId" FOREIGN KEY ("SenderId") REFERENCES "Users" ("Id") ON DELETE CASCADE
+);
+2025-09-28 16:06:20.003 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "GMessages" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_GMessages" PRIMARY KEY AUTOINCREMENT,
+    "MessageId" INTEGER NOT NULL,
+    "GroupId" INTEGER NOT NULL,
+    CONSTRAINT "FK_GMessages_Groups_GroupId" FOREIGN KEY ("GroupId") REFERENCES "Groups" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_GMessages_Messages_MessageId" FOREIGN KEY ("MessageId") REFERENCES "Messages" ("Id") ON DELETE CASCADE
+);
+2025-09-28 16:06:20.003 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "UMessages" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_UMessages" PRIMARY KEY AUTOINCREMENT,
+    "MessageId" INTEGER NOT NULL,
+    "UserReceivedId" INTEGER NOT NULL,
+    CONSTRAINT "FK_UMessages_Messages_MessageId" FOREIGN KEY ("MessageId") REFERENCES "Messages" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_UMessages_Users_UserReceivedId" FOREIGN KEY ("UserReceivedId") REFERENCES "Users" ("Id") ON DELETE CASCADE
+);
+2025-09-28 16:06:20.004 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_GMessages_GroupId" ON "GMessages" ("GroupId");
+2025-09-28 16:06:20.004 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_GMessages_MessageId" ON "GMessages" ("MessageId");
+2025-09-28 16:06:20.004 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_GroupRelations_GroupId" ON "GroupRelations" ("GroupId");
+2025-09-28 16:06:20.004 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_GroupRelations_UserId" ON "GroupRelations" ("UserId");
+2025-09-28 16:06:20.004 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Messages_GroupId" ON "Messages" ("GroupId");
+2025-09-28 16:06:20.004 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Messages_SenderId" ON "Messages" ("SenderId");
+2025-09-28 16:06:20.004 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_UMessages_MessageId" ON "UMessages" ("MessageId");
+2025-09-28 16:06:20.004 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_UMessages_UserReceivedId" ON "UMessages" ("UserReceivedId");
+2025-09-28 16:06:20.048 +03:00 [INF] Now listening on: http://localhost:5131
+2025-09-28 16:06:20.049 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-28 16:06:20.049 +03:00 [INF] Hosting environment: Development
+2025-09-28 16:06:20.049 +03:00 [INF] Content root path: /Users/markiyanandrusevych/RiderProjects/ChatApp/ChatApp
+2025-09-28 16:06:29.194 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/index.html - null null
+2025-09-28 16:06:29.244 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/index.html - 200 null text/html;charset=utf-8 50.9357ms
+2025-09-28 16:06:29.337 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/v1/swagger.json - null null
+2025-09-28 16:06:29.346 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 9.0427ms
+2025-09-28 16:08:06.452 +03:00 [INF] Application is shutting down...
+2025-09-28 16:08:11.584 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "type" = 'table' AND "rootpage" IS NOT NULL;
+2025-09-28 16:08:11.657 +03:00 [INF] Now listening on: http://localhost:5131
+2025-09-28 16:08:11.658 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-28 16:08:11.658 +03:00 [INF] Hosting environment: Development
+2025-09-28 16:08:11.658 +03:00 [INF] Content root path: /Users/markiyanandrusevych/RiderProjects/ChatApp/ChatApp
+2025-09-28 16:08:14.667 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/index.html - null null
+2025-09-28 16:08:14.719 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/index.html - 200 null text/html;charset=utf-8 52.6006ms
+2025-09-28 16:08:14.813 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/v1/swagger.json - null null
+2025-09-28 16:08:14.851 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 37.9743ms
+2025-09-28 16:09:24.097 +03:00 [INF] Application is shutting down...
+2025-09-28 16:09:27.537 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "type" = 'table' AND "rootpage" IS NOT NULL;
+2025-09-28 16:09:27.605 +03:00 [INF] Now listening on: http://localhost:5131
+2025-09-28 16:09:27.606 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-28 16:09:27.606 +03:00 [INF] Hosting environment: Development
+2025-09-28 16:09:27.606 +03:00 [INF] Content root path: /Users/markiyanandrusevych/RiderProjects/ChatApp/ChatApp
+2025-09-28 16:09:30.728 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/index.html - null null
+2025-09-28 16:09:30.780 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/index.html - 200 null text/html;charset=utf-8 52.209ms
+2025-09-28 16:09:30.881 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/v1/swagger.json - null null
+2025-09-28 16:09:30.924 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 43.8158ms
+2025-09-28 16:10:01.992 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5131/api/User - application/json 1986
+2025-09-28 16:10:02.001 +03:00 [INF] Executing endpoint 'ChatApp.Controllers.UserController.Create (ChatApp)'
+2025-09-28 16:10:02.052 +03:00 [INF] Route matched with {action = "Create", controller = "User"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ChatApp.Models.User]] Create(ChatApp.Models.User) on controller ChatApp.Controllers.UserController (ChatApp).
+2025-09-28 16:10:02.114 +03:00 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2025-09-28 16:10:02.126 +03:00 [INF] Executed action ChatApp.Controllers.UserController.Create (ChatApp) in 70.7365ms
+2025-09-28 16:10:02.126 +03:00 [INF] Executed endpoint 'ChatApp.Controllers.UserController.Create (ChatApp)'
+2025-09-28 16:10:02.126 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5131/api/User - 400 null application/problem+json; charset=utf-8 134.9982ms
+2025-09-28 16:13:20.515 +03:00 [INF] Application is shutting down...
+2025-09-28 16:13:24.603 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "type" = 'table' AND "rootpage" IS NOT NULL;
+2025-09-28 16:13:24.720 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS "u")
+2025-09-28 16:13:24.767 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (Size = 16), @p1='?' (Size = 4), @p2='?' (Size = 6), @p3='?' (Size = 6), @p4='?' (Size = 8)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Users" ("Email", "FirstName", "LastName", "Password", "Photo")
+VALUES (@p0, @p1, @p2, @p3, @p4)
+RETURNING "Id";
+2025-09-28 16:13:24.771 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 16), @p1='?' (Size = 4), @p2='?' (Size = 10), @p3='?' (Size = 6), @p4='?' (Size = 8)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Users" ("Email", "FirstName", "LastName", "Password", "Photo")
+VALUES (@p0, @p1, @p2, @p3, @p4)
+RETURNING "Id";
+2025-09-28 16:13:24.771 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 17), @p1='?' (Size = 5), @p2='?' (Size = 5), @p3='?' (Size = 6), @p4='?' (Size = 9)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Users" ("Email", "FirstName", "LastName", "Password", "Photo")
+VALUES (@p0, @p1, @p2, @p3, @p4)
+RETURNING "Id";
+2025-09-28 16:13:24.779 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 10), @p1='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Groups" ("Name", "Picture")
+VALUES (@p0, @p1)
+RETURNING "Id";
+2025-09-28 16:13:24.780 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 9), @p1='?' (Size = 10)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Groups" ("Name", "Picture")
+VALUES (@p0, @p1)
+RETURNING "Id";
+2025-09-28 16:13:24.788 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p2='?' (Size = 6)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "GroupRelations" ("GroupId", "UserId", "UserStatus")
+VALUES (@p0, @p1, @p2)
+RETURNING "Id";
+2025-09-28 16:13:24.788 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p2='?' (Size = 6)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "GroupRelations" ("GroupId", "UserId", "UserStatus")
+VALUES (@p0, @p1, @p2)
+RETURNING "Id";
+2025-09-28 16:13:24.788 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p2='?' (Size = 6)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "GroupRelations" ("GroupId", "UserId", "UserStatus")
+VALUES (@p0, @p1, @p2)
+RETURNING "Id";
+2025-09-28 16:13:24.798 +03:00 [ERR] Failed executing DbCommand (1ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Int32), @p2='?', @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (Size = 16), @p6='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Messages" ("Date", "GroupId", "Picture", "ReceiverId", "SenderId", "Text", "UserSenderId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6)
+RETURNING "Id";
+2025-09-28 16:13:24.804 +03:00 [ERR] An exception occurred in the database while saving changes for context type 'ChatApp.Data.AppDbContext'.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 19: 'NOT NULL constraint failed: Messages.Picture'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteDbDataReader(CommandBehavior behavior)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReader(RelationalCommandParameterObject parameterObject)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.Execute(IRelationalConnection connection)
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.Execute(IRelationalConnection connection)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.Execute(IEnumerable`1 commandBatches, IRelationalConnection connection)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChanges(IList`1 entries)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChanges(IList`1 entriesToSave)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChanges(StateManager stateManager, Boolean acceptAllChangesOnSuccess)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.<>c.<SaveChanges>b__112_0(DbContext _, ValueTuple`2 t)
+   at Microsoft.EntityFrameworkCore.Storage.NonRetryingExecutionStrategy.Execute[TState,TResult](TState state, Func`3 operation, Func`3 verifySucceeded)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChanges(Boolean acceptAllChangesOnSuccess)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChanges(Boolean acceptAllChangesOnSuccess)
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Microsoft.Data.Sqlite.SqliteException (0x80004005): SQLite Error 19: 'NOT NULL constraint failed: Messages.Picture'.
+   at Microsoft.Data.Sqlite.SqliteException.ThrowExceptionForRC(Int32 rc, sqlite3 db)
+   at Microsoft.Data.Sqlite.SqliteDataReader.NextResult()
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteReader(CommandBehavior behavior)
+   at Microsoft.Data.Sqlite.SqliteCommand.ExecuteDbDataReader(CommandBehavior behavior)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReader(RelationalCommandParameterObject parameterObject)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.Execute(IRelationalConnection connection)
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.Execute(IRelationalConnection connection)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.Execute(IEnumerable`1 commandBatches, IRelationalConnection connection)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChanges(IList`1 entries)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChanges(IList`1 entriesToSave)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChanges(StateManager stateManager, Boolean acceptAllChangesOnSuccess)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.<>c.<SaveChanges>b__112_0(DbContext _, ValueTuple`2 t)
+   at Microsoft.EntityFrameworkCore.Storage.NonRetryingExecutionStrategy.Execute[TState,TResult](TState state, Func`3 operation, Func`3 verifySucceeded)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChanges(Boolean acceptAllChangesOnSuccess)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChanges(Boolean acceptAllChangesOnSuccess)
+2025-09-28 16:13:44.857 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "type" = 'table' AND "rootpage" IS NOT NULL;
+2025-09-28 16:13:44.975 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS "u")
+2025-09-28 16:13:45.016 +03:00 [INF] Now listening on: http://localhost:5131
+2025-09-28 16:13:45.017 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-28 16:13:45.017 +03:00 [INF] Hosting environment: Development
+2025-09-28 16:13:45.017 +03:00 [INF] Content root path: /Users/markiyanandrusevych/RiderProjects/ChatApp/ChatApp
+2025-09-28 16:13:49.394 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/index.html - null null
+2025-09-28 16:13:49.445 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/index.html - 200 null text/html;charset=utf-8 51.6597ms
+2025-09-28 16:13:49.570 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/v1/swagger.json - null null
+2025-09-28 16:13:49.618 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 47.1347ms
+2025-09-28 16:15:25.896 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/api/AuditLog/1 - null null
+2025-09-28 16:15:25.915 +03:00 [INF] Executing endpoint 'ChatApp.Controllers.AuditLogController.GetLogById (ChatApp)'
+2025-09-28 16:15:25.953 +03:00 [INF] Route matched with {action = "GetLogById", controller = "AuditLog"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ChatApp.Models.AuditLog]] GetLogById(Int32) on controller ChatApp.Controllers.AuditLogController (ChatApp).
+2025-09-28 16:15:26.044 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."Action", "a"."Changes", "a"."Key", "a"."TableName", "a"."Timestamp", "a"."UserId"
+FROM "AuditLogs" AS "a"
+WHERE "a"."Id" = @__p_0
+LIMIT 1
+2025-09-28 16:15:26.048 +03:00 [INF] Executing ObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ProblemDetails'.
+2025-09-28 16:15:26.065 +03:00 [INF] Executed action ChatApp.Controllers.AuditLogController.GetLogById (ChatApp) in 110.7728ms
+2025-09-28 16:15:26.065 +03:00 [INF] Executed endpoint 'ChatApp.Controllers.AuditLogController.GetLogById (ChatApp)'
+2025-09-28 16:15:26.066 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/api/AuditLog/1 - 404 null application/problem+json; charset=utf-8 171.1336ms
+2025-09-28 16:16:08.803 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/api/AuditLog?action=Create - null null
+2025-09-28 16:16:08.816 +03:00 [INF] Executing endpoint 'ChatApp.Controllers.AuditLogController.GetAllLogs (ChatApp)'
+2025-09-28 16:16:08.837 +03:00 [INF] Route matched with {action = "GetAllLogs", controller = "AuditLog"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[ChatApp.Models.AuditLog]]] GetAllLogs(System.String, System.String) on controller ChatApp.Controllers.AuditLogController (ChatApp).
+2025-09-28 16:16:08.908 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__ToLower_0='?' (Size = 6)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."Action", "a"."Changes", "a"."Key", "a"."TableName", "a"."Timestamp", "a"."UserId"
+FROM "AuditLogs" AS "a"
+WHERE lower("a"."Action") = @__ToLower_0
+ORDER BY "a"."Timestamp" DESC
+2025-09-28 16:16:08.909 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[ChatApp.Models.AuditLog, ChatApp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-09-28 16:16:08.912 +03:00 [INF] Executed action ChatApp.Controllers.AuditLogController.GetAllLogs (ChatApp) in 74.0822ms
+2025-09-28 16:16:08.912 +03:00 [INF] Executed endpoint 'ChatApp.Controllers.AuditLogController.GetAllLogs (ChatApp)'
+2025-09-28 16:16:08.912 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/api/AuditLog?action=Create - 200 null application/json; charset=utf-8 109.074ms
+2025-09-28 16:16:29.043 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/api/AuditLog?action=Create&table=User - null null
+2025-09-28 16:16:29.051 +03:00 [INF] Executing endpoint 'ChatApp.Controllers.AuditLogController.GetAllLogs (ChatApp)'
+2025-09-28 16:16:29.052 +03:00 [INF] Route matched with {action = "GetAllLogs", controller = "AuditLog"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[ChatApp.Models.AuditLog]]] GetAllLogs(System.String, System.String) on controller ChatApp.Controllers.AuditLogController (ChatApp).
+2025-09-28 16:16:29.077 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__ToLower_0='?' (Size = 6), @__ToLower_1='?' (Size = 4)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."Action", "a"."Changes", "a"."Key", "a"."TableName", "a"."Timestamp", "a"."UserId"
+FROM "AuditLogs" AS "a"
+WHERE lower("a"."Action") = @__ToLower_0 AND lower("a"."TableName") = @__ToLower_1
+ORDER BY "a"."Timestamp" DESC
+2025-09-28 16:16:29.077 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[ChatApp.Models.AuditLog, ChatApp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-09-28 16:16:29.077 +03:00 [INF] Executed action ChatApp.Controllers.AuditLogController.GetAllLogs (ChatApp) in 24.93ms
+2025-09-28 16:16:29.078 +03:00 [INF] Executed endpoint 'ChatApp.Controllers.AuditLogController.GetAllLogs (ChatApp)'
+2025-09-28 16:16:29.078 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/api/AuditLog?action=Create&table=User - 200 null application/json; charset=utf-8 42.3716ms
+2025-09-28 16:16:45.284 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/api/AuditLog/2 - null null
+2025-09-28 16:16:45.284 +03:00 [INF] Executing endpoint 'ChatApp.Controllers.AuditLogController.GetLogById (ChatApp)'
+2025-09-28 16:16:45.285 +03:00 [INF] Route matched with {action = "GetLogById", controller = "AuditLog"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ChatApp.Models.AuditLog]] GetLogById(Int32) on controller ChatApp.Controllers.AuditLogController (ChatApp).
+2025-09-28 16:16:45.294 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."Action", "a"."Changes", "a"."Key", "a"."TableName", "a"."Timestamp", "a"."UserId"
+FROM "AuditLogs" AS "a"
+WHERE "a"."Id" = @__p_0
+LIMIT 1
+2025-09-28 16:16:45.295 +03:00 [INF] Executing ObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ProblemDetails'.
+2025-09-28 16:16:45.296 +03:00 [INF] Executed action ChatApp.Controllers.AuditLogController.GetLogById (ChatApp) in 10.6471ms
+2025-09-28 16:16:45.296 +03:00 [INF] Executed endpoint 'ChatApp.Controllers.AuditLogController.GetLogById (ChatApp)'
+2025-09-28 16:16:45.296 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/api/AuditLog/2 - 404 null application/problem+json; charset=utf-8 12.6793ms
+2025-09-28 16:21:21.297 +03:00 [INF] Application is shutting down...
+2025-09-28 16:21:23.963 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "type" = 'table' AND "rootpage" IS NOT NULL;
+2025-09-28 16:21:24.085 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS "u")
+2025-09-28 16:21:24.129 +03:00 [INF] Now listening on: http://localhost:5131
+2025-09-28 16:21:24.130 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-28 16:21:24.130 +03:00 [INF] Hosting environment: Development
+2025-09-28 16:21:24.130 +03:00 [INF] Content root path: /Users/markiyanandrusevych/RiderProjects/ChatApp/ChatApp
+2025-09-28 16:21:27.316 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/index.html - null null
+2025-09-28 16:21:27.369 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/index.html - 200 null text/html;charset=utf-8 53.874ms
+2025-09-28 16:21:27.516 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/v1/swagger.json - null null
+2025-09-28 16:21:27.556 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 40.3068ms
+2025-09-28 16:21:53.788 +03:00 [INF] Request starting HTTP/1.1 PUT http://localhost:5131/api/User/1 - application/json 1989
+2025-09-28 16:21:53.804 +03:00 [INF] Executing endpoint 'ChatApp.Controllers.UserController.Update (ChatApp)'
+2025-09-28 16:21:53.855 +03:00 [INF] Route matched with {action = "Update", controller = "User"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Update(Int32, ChatApp.Models.User) on controller ChatApp.Controllers.UserController (ChatApp).
+2025-09-28 16:21:53.902 +03:00 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2025-09-28 16:21:53.913 +03:00 [INF] Executed action ChatApp.Controllers.UserController.Update (ChatApp) in 56.1449ms
+2025-09-28 16:21:53.913 +03:00 [INF] Executed endpoint 'ChatApp.Controllers.UserController.Update (ChatApp)'
+2025-09-28 16:21:53.913 +03:00 [INF] Request finished HTTP/1.1 PUT http://localhost:5131/api/User/1 - 400 null application/problem+json; charset=utf-8 125.656ms
+2025-09-28 16:22:03.478 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/api/User/1 - null null
+2025-09-28 16:22:03.480 +03:00 [INF] Executing endpoint 'ChatApp.Controllers.UserController.GetById (ChatApp)'
+2025-09-28 16:22:03.485 +03:00 [INF] Route matched with {action = "GetById", controller = "User"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ChatApp.Models.User]] GetById(Int32) on controller ChatApp.Controllers.UserController (ChatApp).
+2025-09-28 16:22:03.506 +03:00 [INF] Запит на отримання користувача з Id=1
+2025-09-28 16:22:03.584 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."Id", "u"."Email", "u"."FirstName", "u"."LastName", "u"."Password", "u"."Photo"
+FROM "Users" AS "u"
+WHERE "u"."Id" = @__p_0
+LIMIT 1
+2025-09-28 16:22:03.603 +03:00 [INF] Executing ObjectResult, writing value of type 'ChatApp.Models.User'.
+2025-09-28 16:22:03.606 +03:00 [INF] Executed action ChatApp.Controllers.UserController.GetById (ChatApp) in 119.833ms
+2025-09-28 16:22:03.606 +03:00 [INF] Executed endpoint 'ChatApp.Controllers.UserController.GetById (ChatApp)'
+2025-09-28 16:22:03.606 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/api/User/1 - 200 null application/json; charset=utf-8 128.2667ms
+2025-09-28 16:23:32.152 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/api/User - null null
+2025-09-28 16:23:32.158 +03:00 [INF] Executing endpoint 'ChatApp.Controllers.UserController.GetAll (ChatApp)'
+2025-09-28 16:23:32.176 +03:00 [INF] Route matched with {action = "GetAll", controller = "User"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[ChatApp.Models.User]]] GetAll() on controller ChatApp.Controllers.UserController (ChatApp).
+2025-09-28 16:23:32.179 +03:00 [INF] Запит на отримання всіх користувачів
+2025-09-28 16:23:32.224 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."Id", "u"."Email", "u"."FirstName", "u"."LastName", "u"."Password", "u"."Photo"
+FROM "Users" AS "u"
+2025-09-28 16:23:32.225 +03:00 [INF] Executing ObjectResult, writing value of type 'System.Collections.Generic.List`1[[ChatApp.Models.User, ChatApp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-09-28 16:23:32.227 +03:00 [INF] Executed action ChatApp.Controllers.UserController.GetAll (ChatApp) in 50.1513ms
+2025-09-28 16:23:32.227 +03:00 [INF] Executed endpoint 'ChatApp.Controllers.UserController.GetAll (ChatApp)'
+2025-09-28 16:23:32.227 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/api/User - 200 null application/json; charset=utf-8 75.2682ms
+2025-09-28 16:25:08.725 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/api/AuditLog - null null
+2025-09-28 16:25:08.729 +03:00 [INF] Executing endpoint 'ChatApp.Controllers.AuditLogController.GetAllLogs (ChatApp)'
+2025-09-28 16:25:08.737 +03:00 [INF] Route matched with {action = "GetAllLogs", controller = "AuditLog"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[ChatApp.Models.AuditLog]]] GetAllLogs(System.String, System.String) on controller ChatApp.Controllers.AuditLogController (ChatApp).
+2025-09-28 16:25:08.757 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."Action", "a"."Changes", "a"."Key", "a"."TableName", "a"."Timestamp", "a"."UserId"
+FROM "AuditLogs" AS "a"
+ORDER BY "a"."Timestamp" DESC
+2025-09-28 16:25:08.758 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[ChatApp.Models.AuditLog, ChatApp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-09-28 16:25:08.759 +03:00 [INF] Executed action ChatApp.Controllers.AuditLogController.GetAllLogs (ChatApp) in 21.8841ms
+2025-09-28 16:25:08.760 +03:00 [INF] Executed endpoint 'ChatApp.Controllers.AuditLogController.GetAllLogs (ChatApp)'
+2025-09-28 16:25:08.760 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/api/AuditLog - 200 null application/json; charset=utf-8 35.0243ms
+2025-09-28 16:28:03.506 +03:00 [INF] Request starting HTTP/1.1 PUT http://localhost:5131/api/User/2 - application/json 143
+2025-09-28 16:28:03.517 +03:00 [INF] Executing endpoint 'ChatApp.Controllers.UserController.Update (ChatApp)'
+2025-09-28 16:28:03.522 +03:00 [INF] Route matched with {action = "Update", controller = "User"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Update(Int32, ChatApp.Models.User) on controller ChatApp.Controllers.UserController (ChatApp).
+2025-09-28 16:28:03.553 +03:00 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2025-09-28 16:28:03.555 +03:00 [INF] Executed action ChatApp.Controllers.UserController.Update (ChatApp) in 29.9881ms
+2025-09-28 16:28:03.555 +03:00 [INF] Executed endpoint 'ChatApp.Controllers.UserController.Update (ChatApp)'
+2025-09-28 16:28:03.555 +03:00 [INF] Request finished HTTP/1.1 PUT http://localhost:5131/api/User/2 - 400 null application/problem+json; charset=utf-8 50.0265ms
+2025-09-28 16:29:05.139 +03:00 [INF] Application is shutting down...
+2025-09-28 16:29:07.572 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "type" = 'table' AND "rootpage" IS NOT NULL;
+2025-09-28 16:29:07.685 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS "u")
+2025-09-28 16:29:07.726 +03:00 [INF] Now listening on: http://localhost:5131
+2025-09-28 16:29:07.727 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-28 16:29:07.727 +03:00 [INF] Hosting environment: Development
+2025-09-28 16:29:07.727 +03:00 [INF] Content root path: /Users/markiyanandrusevych/RiderProjects/ChatApp/ChatApp
+2025-09-28 16:29:13.821 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/index.html - null null
+2025-09-28 16:29:13.870 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/index.html - 200 null text/html;charset=utf-8 49.7492ms
+2025-09-28 16:29:14.005 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/swagger/v1/swagger.json - null null
+2025-09-28 16:29:14.053 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 47.6242ms
+2025-09-28 16:29:48.949 +03:00 [INF] Request starting HTTP/1.1 PUT http://localhost:5131/api/User/2 - application/json 143
+2025-09-28 16:29:48.965 +03:00 [INF] Executing endpoint 'ChatApp.Controllers.UserController.Update (ChatApp)'
+2025-09-28 16:29:49.012 +03:00 [INF] Route matched with {action = "Update", controller = "User"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Update(Int32, ChatApp.Models.User) on controller ChatApp.Controllers.UserController (ChatApp).
+2025-09-28 16:29:49.110 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."Id", "u"."Email", "u"."FirstName", "u"."LastName", "u"."Password", "u"."Photo"
+FROM "Users" AS "u"
+WHERE "u"."Id" = @__p_0
+LIMIT 1
+2025-09-28 16:29:49.156 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (Size = 5)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Users" SET "FirstName" = @p0
+WHERE "Id" = @p1
+RETURNING 1;
+2025-09-28 16:29:49.172 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 8), @p1='?' (Size = 51), @p2='?' (Size = 1), @p3='?' (Size = 4), @p4='?' (DbType = DateTime), @p5='?' (Size = 6)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "AuditLogs" ("Action", "Changes", "Key", "TableName", "Timestamp", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5)
+RETURNING "Id";
+2025-09-28 16:29:49.177 +03:00 [INF] Користувач з Id=2 оновлений
+2025-09-28 16:29:49.178 +03:00 [INF] Executing StatusCodeResult, setting HTTP status code 204
+2025-09-28 16:29:49.179 +03:00 [INF] Executed action ChatApp.Controllers.UserController.Update (ChatApp) in 164.4817ms
+2025-09-28 16:29:49.179 +03:00 [INF] Executed endpoint 'ChatApp.Controllers.UserController.Update (ChatApp)'
+2025-09-28 16:29:49.180 +03:00 [INF] Request finished HTTP/1.1 PUT http://localhost:5131/api/User/2 - 204 null null 231.6184ms
+2025-09-28 16:30:07.830 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/api/AuditLog/2 - null null
+2025-09-28 16:30:07.842 +03:00 [INF] Executing endpoint 'ChatApp.Controllers.AuditLogController.GetLogById (ChatApp)'
+2025-09-28 16:30:07.855 +03:00 [INF] Route matched with {action = "GetLogById", controller = "AuditLog"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[ChatApp.Models.AuditLog]] GetLogById(Int32) on controller ChatApp.Controllers.AuditLogController (ChatApp).
+2025-09-28 16:30:07.902 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."Action", "a"."Changes", "a"."Key", "a"."TableName", "a"."Timestamp", "a"."UserId"
+FROM "AuditLogs" AS "a"
+WHERE "a"."Id" = @__p_0
+LIMIT 1
+2025-09-28 16:30:07.905 +03:00 [INF] Executing ObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ProblemDetails'.
+2025-09-28 16:30:07.914 +03:00 [INF] Executed action ChatApp.Controllers.AuditLogController.GetLogById (ChatApp) in 58.4992ms
+2025-09-28 16:30:07.914 +03:00 [INF] Executed endpoint 'ChatApp.Controllers.AuditLogController.GetLogById (ChatApp)'
+2025-09-28 16:30:07.914 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/api/AuditLog/2 - 404 null application/problem+json; charset=utf-8 83.6229ms
+2025-09-28 16:31:13.126 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5131/api/AuditLog - null null
+2025-09-28 16:31:13.146 +03:00 [INF] Executing endpoint 'ChatApp.Controllers.AuditLogController.GetAllLogs (ChatApp)'
+2025-09-28 16:31:13.150 +03:00 [INF] Route matched with {action = "GetAllLogs", controller = "AuditLog"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[ChatApp.Models.AuditLog]]] GetAllLogs(System.String, System.String) on controller ChatApp.Controllers.AuditLogController (ChatApp).
+2025-09-28 16:31:13.164 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."Action", "a"."Changes", "a"."Key", "a"."TableName", "a"."Timestamp", "a"."UserId"
+FROM "AuditLogs" AS "a"
+ORDER BY "a"."Timestamp" DESC
+2025-09-28 16:31:13.166 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[ChatApp.Models.AuditLog, ChatApp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-09-28 16:31:13.172 +03:00 [INF] Executed action ChatApp.Controllers.AuditLogController.GetAllLogs (ChatApp) in 21.3178ms
+2025-09-28 16:31:13.172 +03:00 [INF] Executed endpoint 'ChatApp.Controllers.AuditLogController.GetAllLogs (ChatApp)'
+2025-09-28 16:31:13.172 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5131/api/AuditLog - 200 null application/json; charset=utf-8 47.2003ms
